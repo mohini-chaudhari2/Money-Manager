@@ -1,7 +1,7 @@
-package in.bushansirgur.moneymanager.service;
+package in.mohinii.moneymanager.service;
 
-import in.bushansirgur.moneymanager.entity.ProfileEntity;
-import in.bushansirgur.moneymanager.repository.ProfileRepository;
+import in.mohinii.moneymanager.entity.ProfileEntity;
+import in.mohinii.moneymanager.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;

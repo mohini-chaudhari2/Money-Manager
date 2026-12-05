@@ -1,4 +1,4 @@
-package in.bushansirgur.moneymanager.entity;
+package in.mohinii.moneymanager.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

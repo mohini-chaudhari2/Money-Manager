@@ -1,9 +1,10 @@
-package in.bushansirgur.moneymanager.service;
+package in.mohinii.moneymanager.service;
 
-import in.bushansirgur.moneymanager.dto.ExpenseDTO;
-import in.bushansirgur.moneymanager.dto.IncomeDTO;
-import in.bushansirgur.moneymanager.dto.RecentTransactionDTO;
-import in.bushansirgur.moneymanager.entity.ProfileEntity;
+
+import in.mohinii.moneymanager.dto.ExpenseDTO;
+import in.mohinii.moneymanager.dto.IncomeDTO;
+import in.mohinii.moneymanager.dto.RecentTransactionDTO;
+import in.mohinii.moneymanager.entity.ProfileEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

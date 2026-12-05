@@ -1,10 +1,9 @@
-package in.bushansirgur.moneymanager.service;
+package in.mohinii.moneymanager.service;
 
-import in.bushansirgur.moneymanager.dto.AuthDTO;
-import in.bushansirgur.moneymanager.dto.ProfileDTO;
-import in.bushansirgur.moneymanager.entity.ProfileEntity;
-import in.bushansirgur.moneymanager.repository.ProfileRepository;
-import in.bushansirgur.moneymanager.util.JwtUtil;
+import in.mohinii.moneymanager.dto.AuthDTO;
+import in.mohinii.moneymanager.dto.ProfileDTO;
+import in.mohinii.moneymanager.entity.ProfileEntity;
+import in.mohinii.moneymanager.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -26,7 +25,7 @@ public class ProfileService {
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
-    private final JwtUtil jwtUtil;
+    private final in.bushansirgur.moneymanager.util.JwtUtil jwtUtil;
 
     @Value("${app.activation.url}")
     private String activationURL;
@@ -38,7 +37,7 @@ public class ProfileService {
         //send activation email
         String activationLink = activationURL+"/api/v1.0/activate?token=" + newProfile.getActivationToken();
         String subject = "Activate your Money Manager account";
-        String body = "Click on the following link to activate your account: " + activationLink;
+        String body = "Click <a href=\"" + activationLink + "\">here</a> to activate your account.";
         emailService.sendEmail(newProfile.getEmail(), subject, body);
         return toDTO(newProfile);
     }

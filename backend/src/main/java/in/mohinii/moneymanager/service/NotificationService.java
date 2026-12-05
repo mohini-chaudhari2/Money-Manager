@@ -1,8 +1,9 @@
-package in.bushansirgur.moneymanager.service;
+package in.mohinii.moneymanager.service;
 
-import in.bushansirgur.moneymanager.dto.ExpenseDTO;
-import in.bushansirgur.moneymanager.entity.ProfileEntity;
-import in.bushansirgur.moneymanager.repository.ProfileRepository;
+
+import in.mohinii.moneymanager.dto.ExpenseDTO;
+import in.mohinii.moneymanager.entity.ProfileEntity;
+import in.mohinii.moneymanager.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,7 +30,7 @@ public class NotificationService {
     @Scheduled(cron = "0 0 22 * * *", zone = "IST")
     public void sendDailyIncomeExpenseReminder() {
         log.info("Job started: sendDailyIncomeExpenseReminder()");
-        List<ProfileEntity> profiles = profileRepository.findAll();
+        List<ProfileEntity> profiles = profileRepository.findByIsActiveTrue();
         for(ProfileEntity profile : profiles) {
             String body = "Hi " + profile.getFullName() + ",<br><br>"
                     + "This is a friendly reminder to add your income and expenses for today in Money Manager.<br><br>"
@@ -43,7 +44,7 @@ public class NotificationService {
     @Scheduled(cron = "0 0 23 * * *", zone = "IST")
     public void sendDailyExpenseSummary() {
         log.info("Job started: sendDailyExpenseSummary()");
-        List<ProfileEntity> profiles = profileRepository.findAll();
+        List<ProfileEntity> profiles = profileRepository.findByIsActiveTrue();
         for (ProfileEntity profile : profiles) {
             List<ExpenseDTO> todaysExpenses = expenseService.getExpensesForUserOnDate(profile.getId(), LocalDate.now());
             if (!todaysExpenses.isEmpty()) {

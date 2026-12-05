@@ -1,13 +1,12 @@
-package in.bushansirgur.moneymanager.service;
+package in.mohinii.moneymanager.service;
 
-import in.bushansirgur.moneymanager.dto.ExpenseDTO;
-import in.bushansirgur.moneymanager.dto.IncomeDTO;
-import in.bushansirgur.moneymanager.entity.CategoryEntity;
-import in.bushansirgur.moneymanager.entity.ExpenseEntity;
-import in.bushansirgur.moneymanager.entity.IncomeEntity;
-import in.bushansirgur.moneymanager.entity.ProfileEntity;
-import in.bushansirgur.moneymanager.repository.CategoryRepository;
-import in.bushansirgur.moneymanager.repository.IncomeRepository;
+
+import in.mohinii.moneymanager.dto.IncomeDTO;
+import in.mohinii.moneymanager.entity.CategoryEntity;
+import in.mohinii.moneymanager.entity.IncomeEntity;
+import in.mohinii.moneymanager.entity.ProfileEntity;
+import in.mohinii.moneymanager.repository.CategoryRepository;
+import in.mohinii.moneymanager.repository.IncomeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -26,7 +25,7 @@ public class IncomeService {
     // Adds a new expense to the database
     public IncomeDTO addIncome(IncomeDTO dto) {
         ProfileEntity profile = profileService.getCurrentProfile();
-        CategoryEntity category = categoryRepository.findById(dto.getCategoryId())
+        CategoryEntity category = categoryRepository.findByIdAndProfileId(dto.getCategoryId(), profile.getId())
                 .orElseThrow(() -> new RuntimeException("Category not found"));
         IncomeEntity newExpense = toEntity(dto, profile, category);
         newExpense = incomeRepository.save(newExpense);

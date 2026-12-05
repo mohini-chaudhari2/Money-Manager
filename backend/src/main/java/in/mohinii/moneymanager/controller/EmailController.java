@@ -1,7 +1,7 @@
-package in.bushansirgur.moneymanager.controller;
+package in.mohinii.moneymanager.controller;
 
-import in.bushansirgur.moneymanager.entity.ProfileEntity;
-import in.bushansirgur.moneymanager.service.*;
+import in.mohinii.moneymanager.entity.ProfileEntity;
+import in.mohinii.moneymanager.service.*;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

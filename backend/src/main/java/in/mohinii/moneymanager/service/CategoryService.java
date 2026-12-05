@@ -1,9 +1,10 @@
-package in.bushansirgur.moneymanager.service;
+package in.mohinii.moneymanager.service;
 
-import in.bushansirgur.moneymanager.dto.CategoryDTO;
-import in.bushansirgur.moneymanager.entity.CategoryEntity;
-import in.bushansirgur.moneymanager.entity.ProfileEntity;
-import in.bushansirgur.moneymanager.repository.CategoryRepository;
+
+import in.mohinii.moneymanager.dto.CategoryDTO;
+import in.mohinii.moneymanager.entity.CategoryEntity;
+import in.mohinii.moneymanager.entity.ProfileEntity;
+import in.mohinii.moneymanager.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

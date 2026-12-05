@@ -1,6 +1,6 @@
-package in.bushansirgur.moneymanager.repository;
+package in.mohinii.moneymanager.repository;
 
-import in.bushansirgur.moneymanager.entity.IncomeEntity;
+import in.mohinii.moneymanager.entity.IncomeEntity;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

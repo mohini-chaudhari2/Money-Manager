@@ -1,4 +1,4 @@
-package in.bushansirgur.moneymanager.security;
+package in.mohinii.moneymanager.security;
 
 import in.bushansirgur.moneymanager.util.JwtUtil;
 import jakarta.servlet.FilterChain;
@@ -32,7 +32,11 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             jwt = authHeader.substring(7);
-            email = jwtUtil.extractUsername(jwt);
+            try {
+                email = jwtUtil.extractUsername(jwt);
+            } catch (Exception e) {
+                email = null; // invalid/expired token → treat as not logged in
+            }
         }
 
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {

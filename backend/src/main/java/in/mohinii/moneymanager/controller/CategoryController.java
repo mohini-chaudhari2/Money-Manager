@@ -1,8 +1,8 @@
-package in.bushansirgur.moneymanager.controller;
+package in.mohinii.moneymanager.controller;
 
-import in.bushansirgur.moneymanager.dto.CategoryDTO;
-import in.bushansirgur.moneymanager.entity.CategoryEntity;
-import in.bushansirgur.moneymanager.service.CategoryService;
+
+import in.mohinii.moneymanager.dto.CategoryDTO;
+import in.mohinii.moneymanager.service.CategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

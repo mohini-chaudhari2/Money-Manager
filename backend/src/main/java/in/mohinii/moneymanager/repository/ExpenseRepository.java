@@ -1,12 +1,12 @@
-package in.bushansirgur.moneymanager.repository;
+package in.mohinii.moneymanager.repository;
 
-import in.bushansirgur.moneymanager.entity.ExpenseEntity;
-import org.springframework.boot.autoconfigure.data.web.SpringDataWebProperties;
+
+import in.mohinii.moneymanager.entity.ExpenseEntity;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.security.core.parameters.P;
+
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

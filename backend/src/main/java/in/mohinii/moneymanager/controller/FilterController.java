@@ -1,10 +1,11 @@
-package in.bushansirgur.moneymanager.controller;
+package in.mohinii.moneymanager.controller;
 
-import in.bushansirgur.moneymanager.dto.ExpenseDTO;
-import in.bushansirgur.moneymanager.dto.FilterDTO;
-import in.bushansirgur.moneymanager.dto.IncomeDTO;
-import in.bushansirgur.moneymanager.service.ExpenseService;
-import in.bushansirgur.moneymanager.service.IncomeService;
+
+import in.mohinii.moneymanager.dto.ExpenseDTO;
+import in.mohinii.moneymanager.dto.FilterDTO;
+import in.mohinii.moneymanager.dto.IncomeDTO;
+import in.mohinii.moneymanager.service.ExpenseService;
+import in.mohinii.moneymanager.service.IncomeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;

@@ -1,6 +1,7 @@
-package in.bushansirgur.moneymanager.repository;
+package in.mohinii.moneymanager.repository;
 
-import in.bushansirgur.moneymanager.entity.CategoryEntity;
+
+import in.mohinii.moneymanager.entity.CategoryEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

@@ -1,8 +1,9 @@
-package in.bushansirgur.moneymanager.controller;
+package in.mohinii.moneymanager.controller;
 
-import in.bushansirgur.moneymanager.dto.AuthDTO;
-import in.bushansirgur.moneymanager.dto.ProfileDTO;
-import in.bushansirgur.moneymanager.service.ProfileService;
+
+import in.mohinii.moneymanager.dto.AuthDTO;
+import in.mohinii.moneymanager.dto.ProfileDTO;
+import in.mohinii.moneymanager.service.ProfileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

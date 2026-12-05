@@ -1,6 +1,7 @@
-package in.bushansirgur.moneymanager.controller;
+package in.mohinii.moneymanager.controller;
 
-import in.bushansirgur.moneymanager.service.DashboardService;
+
+import in.mohinii.moneymanager.service.DashboardService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

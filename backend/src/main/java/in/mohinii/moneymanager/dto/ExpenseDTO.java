@@ -1,4 +1,4 @@
-package in.bushansirgur.moneymanager.dto;
+package in.mohinii.moneymanager.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

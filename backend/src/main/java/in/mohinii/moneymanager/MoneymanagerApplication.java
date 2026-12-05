@@ -1,4 +1,4 @@
-package in.bushansirgur.moneymanager;
+package in.mohinii.moneymanager;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
