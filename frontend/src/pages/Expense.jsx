@@ -163,12 +163,12 @@ const Expense = () => {
     const handleEmailExpenseDetails = async () => {
         try {
             const response = await axiosConfig.get(API_ENDPOINTS.EMAIL_EXPENSE);
-            if(response.status === 200) {
-                toast.success("Email sent");
+            if (response.status >= 200 && response.status < 300) {
+                toast.success(response.data?.message || "Your report is being prepared and will be emailed shortly.");
             }
-        }catch (e) {
-            console.error("Error emailing expense details:", e);
-            toast.error("Failed to email expense details. Please try again.");
+        } catch (error) {
+            console.error("Error emailing expense details:", error);
+            toast.error(error.response?.data?.message || "Failed to email expense details. Please try again.");
         }
     }
 
