@@ -35,12 +35,7 @@ public class ExpenseService {
 
     // Retrieves all expenses for current month/based on the start date and end date
     public List<ExpenseDTO> getCurrentMonthExpensesForCurrentUser() {
-        ProfileEntity profile = profileService.getCurrentProfile();
-        LocalDate now = LocalDate.now();
-        LocalDate startDate = now.withDayOfMonth(1);
-        LocalDate endDate = now.withDayOfMonth(now.lengthOfMonth());
-        List<ExpenseEntity> list = expenseRepository.findByProfileIdAndDateBetween(profile.getId(), startDate, endDate);
-        return list.stream().map(this::toDTO).toList();
+        return getCurrentMonthExpensesForProfile(profileService.getCurrentProfile().getId());
     }
 
     //delete expense by id for current user
@@ -105,5 +100,13 @@ public class ExpenseService {
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
                 .build();
+    }
+
+    public List<ExpenseDTO> getCurrentMonthExpensesForProfile(Long profileId) {
+        LocalDate now = LocalDate.now();
+        LocalDate startDate = now.withDayOfMonth(1);
+        LocalDate endDate = now.withDayOfMonth(now.lengthOfMonth());
+        List<ExpenseEntity> list = expenseRepository.findByProfileIdAndDateBetween(profileId, startDate, endDate);
+        return list.stream().map(this::toDTO).toList();
     }
 }

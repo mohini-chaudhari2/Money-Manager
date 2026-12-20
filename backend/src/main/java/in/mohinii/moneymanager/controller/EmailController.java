@@ -1,52 +1,38 @@
 package in.mohinii.moneymanager.controller;
 
+
 import in.mohinii.moneymanager.entity.ProfileEntity;
-import in.mohinii.moneymanager.service.*;
-import jakarta.mail.MessagingException;
+import in.mohinii.moneymanager.kafka.ReportProducer;
+import in.mohinii.moneymanager.service.ProfileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/email")
 @RequiredArgsConstructor
 public class EmailController {
 
-    private final ExcelService excelService;
-    private final IncomeService incomeService;
-    private final ExpenseService expenseService;
-    private final EmailService emailService;
+    private final ReportProducer reportProducer;
     private final ProfileService profileService;
 
     @GetMapping("/income-excel")
-    public ResponseEntity<Void> emailIncomeExcel() throws IOException, MessagingException {
+    public ResponseEntity<Map<String, String>> emailIncomeExcel() {
         ProfileEntity profile = profileService.getCurrentProfile();
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        excelService.writeIncomesToExcel(baos, incomeService.getCurrentMonthIncomesForCurrentUser());
-        emailService.sendEmailWithAttachment(profile.getEmail(),
-                "Your Income Excel Report",
-                "Please find attached your income report",
-                baos.toByteArray(),
-                "income.xlsx");
-        return ResponseEntity.ok(null);
+        reportProducer.requestExcelReport(profile.getId(), profile.getEmail(), "income");
+        return ResponseEntity.accepted().body(Map.of(
+                "message", "Your income report is being prepared and will be emailed shortly."));
     }
 
     @GetMapping("/expense-excel")
-    public ResponseEntity<Void> emailExpenseExcel() throws IOException, MessagingException {
+    public ResponseEntity<Map<String, String>> emailExpenseExcel() {
         ProfileEntity profile = profileService.getCurrentProfile();
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        excelService.writeExpensesToExcel(baos, expenseService.getCurrentMonthExpensesForCurrentUser());
-        emailService.sendEmailWithAttachment(
-                profile.getEmail(),
-                "Your Expense Excel Report",
-                "Please find attached your expense report.",
-                baos.toByteArray(),
-                "expenses.xlsx");
-        return ResponseEntity.ok(null);
+        reportProducer.requestExcelReport(profile.getId(), profile.getEmail(), "expense");
+        return ResponseEntity.accepted().body(Map.of(
+                "message", "Your expense report is being prepared and will be emailed shortly."));
     }
 }

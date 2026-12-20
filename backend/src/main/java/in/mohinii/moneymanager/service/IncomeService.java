@@ -33,13 +33,9 @@ public class IncomeService {
     }
 
     // Retrieves all incomes for current month/based on the start date and end date
+
     public List<IncomeDTO> getCurrentMonthIncomesForCurrentUser() {
-        ProfileEntity profile = profileService.getCurrentProfile();
-        LocalDate now = LocalDate.now();
-        LocalDate startDate = now.withDayOfMonth(1);
-        LocalDate endDate = now.withDayOfMonth(now.lengthOfMonth());
-        List<IncomeEntity> list = incomeRepository.findByProfileIdAndDateBetween(profile.getId(), startDate, endDate);
-        return list.stream().map(this::toDTO).toList();
+        return getCurrentMonthIncomesForProfile(profileService.getCurrentProfile().getId());
     }
 
     //delete income by id for current user
@@ -98,5 +94,13 @@ public class IncomeService {
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
                 .build();
+    }
+
+    public List<IncomeDTO> getCurrentMonthIncomesForProfile(Long profileId) {
+        LocalDate now = LocalDate.now();
+        LocalDate startDate = now.withDayOfMonth(1);
+        LocalDate endDate = now.withDayOfMonth(now.lengthOfMonth());
+        List<IncomeEntity> list = incomeRepository.findByProfileIdAndDateBetween(profileId, startDate, endDate);
+        return list.stream().map(this::toDTO).toList();
     }
 }
