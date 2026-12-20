@@ -3,6 +3,7 @@ package in.mohinii.moneymanager.service;
 import in.mohinii.moneymanager.dto.AuthDTO;
 import in.mohinii.moneymanager.dto.ProfileDTO;
 import in.mohinii.moneymanager.entity.ProfileEntity;
+import in.mohinii.moneymanager.kafka.EmailProducer;
 import in.mohinii.moneymanager.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -22,7 +23,7 @@ import java.util.UUID;
 public class ProfileService {
 
     private final ProfileRepository profileRepository;
-    private final EmailService emailService;
+    private final EmailProducer emailProducer;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final in.bushansirgur.moneymanager.util.JwtUtil jwtUtil;
@@ -38,7 +39,7 @@ public class ProfileService {
         String activationLink = activationURL+"/api/v1.0/activate?token=" + newProfile.getActivationToken();
         String subject = "Activate your Money Manager account";
         String body = "Click <a href=\"" + activationLink + "\">here</a> to activate your account.";
-        emailService.sendEmail(newProfile.getEmail(), subject, body);
+        emailProducer.sendEmail(newProfile.getEmail(), subject, body);
         return toDTO(newProfile);
     }
 
